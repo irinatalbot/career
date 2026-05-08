@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheat Sheet Recruteur · Irina Talbot</title>
+<style>
+/* ── Google Fonts ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+  --ink:       #1E1E1E;
+  --mid:       #4A4A4A;
+  --muted:     #787878;
+  --accent:    #A84020;
+  --accent-dk: #78280E;
+  --accent-l:  #F2E2D4;
+  --accent-ll: #FAF6F0;
+  --border:    #DDD0C4;
+  --bg:        #FAF6F0;
+  --white:     #FFFFFF;
+  --rule:      #E8DDD5;
+}
+
+/* ── Reset & base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', 'Segoe UI', Calibri, Arial, sans-serif;
+  font-size: 10.5pt;
+  color: var(--ink);
+  background: var(--white);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 44px 56px;
+  line-height: 1.8;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.header-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+.header-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.header-tagline {
+  font-size: 10.5pt;
+  color: var(--mid);
+  font-style: italic;
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.header-meta {
+  margin-top: 12px;
+  font-size: 9pt;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.header-meta span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Section titles ──────────────────────────────────────── */
+.section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--accent-dk);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  margin-bottom: 16px;
+  letter-spacing: 0;
+}
+
+/* ── 30-second block ─────────────────────────────────────── */
+.express {
+  background: var(--accent-ll);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+
+.express ul {
+  list-style: none;
+  padding: 0;
+}
+
+.express ul li {
+  padding: 4px 0 4px 20px;
+  position: relative;
+  line-height: 1.65;
+}
+
+.express ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 9pt;
+  top: 6px;
+}
+
+/* ── Value grid ──────────────────────────────────────────── */
+.value-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.value-item {
+  background: var(--accent-ll);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-l);
+  border-radius: 0 0 4px 4px;
+  padding: 12px 14px;
+}
+
+.value-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 12pt;
+  color: var(--accent-dk);
+  margin-bottom: 3px;
+}
+
+.value-desc {
+  font-size: 9.5pt;
+  color: var(--mid);
+  line-height: 1.55;
+}
+
+/* ── Contributions ───────────────────────────────────────── */
+.contrib-list {
+  list-style: none;
+  padding: 0;
+}
+
+.contrib-list li {
+  padding: 7px 0 7px 22px;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.65;
+}
+
+.contrib-list li:last-child {
+  border-bottom: none;
+}
+
+.contrib-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 9pt;
+  top: 9px;
+}
+
+/* ── Management columns ──────────────────────────────────── */
+.mgmt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.mgmt-card {
+  background: var(--accent-ll);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 5px 5px;
+  padding: 14px 14px 12px;
+}
+
+.mgmt-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.mgmt-card p {
+  font-size: 9.5pt;
+  color: var(--mid);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Differentiators ─────────────────────────────────────── */
+.diff-list {
+  list-style: none;
+  padding: 0;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.diff-list li {
+  padding: 5px 0 5px 18px;
+  position: relative;
+  break-inside: avoid;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--rule);
+}
+
+.diff-list li:last-child { border-bottom: none; }
+
+.diff-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 7pt;
+  top: 8px;
+}
+
+/* ── Contexts ────────────────────────────────────────────── */
+.ctx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ctx-tag {
+  background: var(--accent-l);
+  color: var(--accent-dk);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 5px 13px;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ── Closing block ───────────────────────────────────────── */
+.closing {
+  background: var(--accent-dk);
+  color: var(--white);
+  border-radius: 5px;
+  padding: 22px 26px;
+  line-height: 1.75;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 80pt;
+  color: rgba(255,255,255,0.08);
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.closing p {
+  margin: 0 0 8px 0;
+  font-size: 10.5pt;
+  position: relative;
+}
+
+.closing p:last-child {
+  margin: 0;
+  font-size: 10pt;
+  opacity: 0.82;
+  font-style: italic;
+  position: relative;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.footer {
+  margin-top: 36px;
+  text-align: center;
+  font-size: 8.5pt;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Inline utils ────────────────────────────────────────── */
+.note {
+  font-size: 9pt;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ── Print ───────────────────────────────────────────────── */
+@media print {
+  body {
+    padding: 20px 28px 36px;
+    max-width: none;
+    font-size: 9.5pt;
+  }
+
+  .header { page-break-after: avoid; }
+  .section { page-break-inside: avoid; }
+
+  .closing {
+    background: #78280E !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .ctx-tag {
+    background: #F2E2D4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .express, .value-item, .mgmt-card {
+    background: #FAF6F0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  body { padding: 24px 18px 40px; }
+  .value-grid { grid-template-columns: 1fr; }
+  .mgmt-grid  { grid-template-columns: 1fr; }
+  .diff-list  { columns: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-name">Irina Talbot</div>
+  <div class="header-title">Management IT &nbsp;·&nbsp; Expérience Client &nbsp;·&nbsp; Coordination Stratégique</div>
+  <div class="header-tagline">Profil senior orienté management opérationnel : ancrage CRM/CX, expertise fonctionnelle IT, leadership prouvé sur des équipes directes et transverses. Complémentaire à un CV ; conçu pour répondre à la question : comment fonctionne ce profil, sur quel périmètre, et pourquoi ça vaut un échange ?</div>
+  <div class="header-meta"><span>16 ans</span> d'expérience IT &nbsp;·&nbsp; Trilingue FR / RU / EN (TOEIC 965) &nbsp;·&nbsp; linkedin.com/in/irinatalbot35</div>
+</div>
+
+<!-- ── EN 30 SECONDES ─────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">En 30 secondes</div>
+  <div class="express">
+    <ul>
+      <li>Experte fonctionnelle CRM/CX, certifiée Zendesk Expert, Dynamics 365, PSM I, PSPO I, Process Com®, PRINCE2, AWS CCP, LeanIX.</li>
+      <li>Management direct prouvé : 7 collaborateurs en gestion complète (évaluation, développement, accompagnement) ; pilotage transverse jusqu'à 25 personnes.</li>
+      <li>Pilotage du plan de formation pour environ 60 personnes sur deux sites ; arbitrage, priorisation, suivi individuel et collectif.</li>
+      <li>Capable de jouer le rôle de player-manager : comprendre le travail en profondeur pour mieux challenger, débloquer et faire grandir.</li>
+      <li>Expérience internationale : déploiement multi-pays conduit en anglais et en russe ; secteurs transport, luxe, agroalimentaire, industrie, aéronautique, B2B.</li>
+      <li>Évaluation "Surpasse les attentes" lors du remplacement ad interim d'un N+1 en arrêt longue durée.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── CE QUE J'APPORTE ───────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Ce que j'apporte</div>
+  <ul class="contrib-list">
+    <li><strong>Structurer des environnements complexes</strong> : clarifier les rôles, les priorités et les circuits de décision dans des contextes multi-projets, multi-clients ou en transformation.</li>
+    <li><strong>Relier vision métier, expérience client et exécution IT</strong> : traduire les enjeux métier en solutions concrètes ; rendre les sujets fonctionnels compréhensibles et actionnables pour toutes les parties prenantes.</li>
+    <li><strong>Faire grandir des équipes</strong> : accompagnement individuel de la montée en compétence, animation des plans de développement, feedback constructif ancré dans la pratique réelle du métier.</li>
+    <li><strong>Piloter la livraison de bout en bout</strong> : sécuriser le delivery en cycle en V comme en Agile ; anticiper les risques, arbitrer les priorités, protéger l'équipe sans perdre le lien client.</li>
+    <li><strong>Assurer la coordination transverse sans autorité formelle</strong> : créer la cohérence entre équipes, fonctions et parties prenantes par la clarté des objectifs, la transparence et la crédibilité opérationnelle.</li>
+  </ul>
+</div>
+
+<!-- ── VALEURS DE TRAVAIL ─────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Valeurs de travail</div>
+  <div class="value-grid">
+    <div class="value-item">
+      <div class="value-label">Clarté</div>
+      <div class="value-desc">Rendre les sujets complexes compréhensibles et actionnables. Communication factuelle, sans détours, avec des exemples concrets.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-label">Responsabilité</div>
+      <div class="value-desc">Assumer les décisions, les arbitrages et leurs conséquences. Tenir ses positions lorsque la situation l'exige, y compris dans le feedback ascendant.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-label">Exigence utile</div>
+      <div class="value-desc">Chercher la qualité sans perdre de vue le terrain. Résultats concrets plutôt que conformité de façade.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-label">Confiance accordée</div>
+      <div class="value-desc">Autonomie et confiance comme conditions de performance, pas comme récompenses. Management par la responsabilité, non par la surveillance.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-label">Soin des personnes</div>
+      <div class="value-desc">Les individus avant les processus. Attention portée au développement, à l'équilibre et à la singularité de chaque collaborateur.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-label">Transparence</div>
+      <div class="value-desc">Communication ouverte, sans politique. Feedback direct, régulier et factuel, dans les deux sens.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STYLE DE MANAGEMENT ───────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Style de management</div>
+  <div class="mgmt-grid">
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Posture</div>
+      <p>Leadership servant : créer les conditions de la réussite collective, lever les obstacles, rester disponible. Présence terrain délibérée, pas en substitution au collaborateur mais au service de sa progression.</p>
+    </div>
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Décision et cadrage</div>
+      <p>Décisions orientées résultats, prises rapidement dès que les données sont réunies. Cadre clair sur les objectifs et les attendus ; autonomie réelle sur les modalités d'exécution.</p>
+    </div>
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Développement</div>
+      <p>Accompagnement individuel de la montée en compétence : relire les livrables, donner des retours concrets, challenger les approches. Appétence réelle pour faire grandir les personnes, y compris sur des sujets difficiles.</p>
+    </div>
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Communication</div>
+      <p>Factuelle, directe, adaptée aux profils (certifiée Process Com®). Humour et connexion individuelle pour compenser un premier abord concentré. Réunions structurées, avec ordre du jour et compte rendu.</p>
+    </div>
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Tensions et flou</div>
+      <p>Capacité à gérer les zones grises par la clarification active : nommer les tensions, poser les arbitrages, documenter les alertes. Courage managérial prouvé dans des situations à pression institutionnelle forte.</p>
+    </div>
+    <div class="mgmt-card">
+      <div class="mgmt-card-title">Profil comportemental</div>
+      <p>DISC Conducteur-Motivateur : sens de l'urgence, orientation résultats, forte capacité à initier et à embarquer. Process Com® base Travaillomane : logique, responsabilité, information factuelle.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── PÉRIMÈTRES ─────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Périmètres où je peux créer de la valeur</div>
+  <ul class="contrib-list">
+    <li>
+      <strong>Management d'équipe IT · Périmètre CRM/CX/CCaaS</strong><br>
+      <span style="font-size:9.5pt;color:#4A4A4A;">Encadrement de profils BA, PO, CP, architectes fonctionnels, consultants ou chefs de projet. Compréhension opérationnelle profonde des métiers pilotés : Zendesk, Dynamics 365, Genesys, architectures fonctionnelles, cycles en V et Agile. La double compétence technique et managériale sécurise la montée en compétence des collaborateurs et la qualité des livrables.</span>
+    </li>
+    <li>
+      <strong>Management CX · Expérience client et amélioration continue</strong><br>
+      <span style="font-size:9.5pt;color:#4A4A4A;">Pilotage d'une équipe ou d'un service orienté expérience client : parcours, relation client, centres de contacts, plateformes CRM. Expertise concrète sur les irritants utilisateurs, le design de parcours, l'intégration de l'IA dans les workflows CX (Zendesk Copilot en production).</span>
+    </li>
+    <li>
+      <strong>Coordination stratégique · Chief of Staff, bras droit DSI, pilotage transverse</strong><br>
+      <span style="font-size:9.5pt;color:#4A4A4A;">Rôle de priorisation, d'arbitrage et de lien entre direction et équipes opérationnelles. Prouvé lors du remplacement ad interim d'un N+1 en arrêt longue durée : participation aux instances de direction, pilotage transverse d'une équipe de 25 personnes, gestion de sujets RH critiques, en parallèle du périmètre de management direct.</span>
+    </li>
+  </ul>
+  <p class="note">Management hiérarchique jusqu'à 10 collaborateurs directs. Management transverse et coordination stratégique au-delà, selon le périmètre.</p>
+</div>
+
+<!-- ── DIFFÉRENCIANTS ─────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Différenciants</div>
+  <ul class="diff-list">
+    <li><strong>Double compétence technique et humaine</strong> : experte fonctionnelle IT qui manage les métiers qu'elle connaît réellement, pas un profil généraliste.</li>
+    <li><strong>Trilingue français / russe / anglais</strong> : déploiements multi-pays conduits en autonomie (agroalimentaire, international).</li>
+    <li><strong>Légitimité managériale construite progressivement</strong> : management direct complet, formation, coordination transverse, intérim de direction — sans raccourci.</li>
+    <li><strong>Profil à impact visible</strong> : chaque mission laisse une trace mesurable — processus créés, équipes formées, systèmes mis en production, plans de formation actionnés.</li>
+    <li><strong>Facilitation et coaching prouvés</strong> : création d'un meetup PO actif, speaker à Agile Rennes, mentore bénévole pour des femmes en reconversion, certifiée Process Com®.</li>
+    <li><strong>Capacité de transformation CX augmentée par l'IA</strong> : Zendesk Copilot déployé en production, maîtrise des LLMs, notions de RAG — profil ancré dans le présent, pas seulement dans l'expérience passée.</li>
+  </ul>
+</div>
+
+<!-- ── CONTEXTES ──────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">Contextes où ce profil est pertinent</div>
+  <div class="ctx-tags">
+    <span class="ctx-tag">Transformation CX ou IT</span>
+    <span class="ctx-tag">Structuration d'équipe</span>
+    <span class="ctx-tag">Réalignement de périmètre CRM</span>
+    <span class="ctx-tag">Coordination DSI / Métier</span>
+    <span class="ctx-tag">Déploiement de plateforme</span>
+    <span class="ctx-tag">Migration ou refonte CX</span>
+    <span class="ctx-tag">Équipe en montée en compétence</span>
+    <span class="ctx-tag">Pilotage multi-projets</span>
+    <span class="ctx-tag">Intégration de l'IA dans les workflows</span>
+    <span class="ctx-tag">Priorisation et gouvernance</span>
+  </div>
+  <p class="note" style="margin-top:12px;">Ce profil crée le plus de valeur dans des environnements où les priorités, les rôles et les circuits de décision peuvent être clarifiés — et où l'on attend à la fois du cadrage, du lien et de l'exécution.</p>
+</div>
+
+<!-- ── POUR BIEN EXPLOITER CE PROFIL ─────────────────────────── -->
+<div class="section">
+  <div class="section-title">Pour bien exploiter ce profil</div>
+  <ul class="contrib-list">
+    <li>À positionner sur des rôles où la maîtrise opérationnelle du domaine est un atout, pas un obstacle : un manager qui comprend le travail de son équipe sans le faire à sa place.</li>
+    <li>Pertinent sur des postes hybrides : à la fois structurant et opérationnel, à la fois technique et humain, à la fois orienté livraison et développement des personnes.</li>
+    <li>À préférer dans des contextes où il reste quelque chose à construire, améliorer ou faire évoluer — plutôt que sur des postes purement administratifs ou sans levier de changement.</li>
+  </ul>
+</div>
+
+<!-- ── À RETENIR ──────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-title">À retenir</div>
+  <div class="closing">
+    <p>Profil senior de manager opérationnel, ancré dans l'expertise CRM/CX et la coordination IT, avec une trajectoire construite sur 16 ans d'expériences cross-sectorielles.</p>
+    <p>J'apporte à la fois la crédibilité fonctionnelle pour piloter des équipes spécialisées, la maturité relationnelle pour coordonner sans autorité, et la rigueur méthodologique pour sécuriser la livraison dans des environnements complexes.</p>
+    <p>Un profil qui mérite un échange pour évaluer la bonne articulation entre le périmètre disponible et ce que je peux réellement y apporter.</p>
+  </div>
+</div>
+
+<div class="footer">
+  Irina Talbot &nbsp;·&nbsp; Cheat Sheet Recruteur &nbsp;·&nbsp; Mai 2026 &nbsp;·&nbsp; Document partageable &nbsp;·&nbsp; linkedin.com/in/irinatalbot35
+</div>
+
+</body>
+</html>
